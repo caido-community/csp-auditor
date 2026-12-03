@@ -6,23 +6,23 @@ import VulnerabilityCard from "./VulnerabilityCard.vue";
 
 import { useVulnerabilityModal } from "@/composables/useVulnerabilityModal";
 
-const props = defineProps<{ analysis: AnalysisResult }>();
+const { analysis } = defineProps<{ analysis: AnalysisResult }>();
 const { openModal } = useVulnerabilityModal();
 
 const onFindingClick = (finding: PolicyFinding) => {
-  openModal(finding, props.analysis);
+  openModal(finding, analysis);
 };
 </script>
 
 <template>
   <div class="p-4 space-y-4">
-    <div v-if="props.analysis.findings.length > 0">
-      <h4 class="text-sm font-semibold text-surface-300 mb-2">
-        Findings ({{ props.analysis.findings.length }})
+    <div v-if="analysis.findings.length > 0">
+      <h4 class="text-caption font-bold text-fg-default mb-2">
+        Findings ({{ analysis.findings.length }})
       </h4>
       <div class="flex flex-col gap-2">
         <VulnerabilityCard
-          v-for="finding in props.analysis.findings"
+          v-for="finding in analysis.findings"
           :key="finding.id"
           :finding="finding"
           @click="onFindingClick(finding)"
@@ -30,13 +30,13 @@ const onFindingClick = (finding: PolicyFinding) => {
       </div>
     </div>
 
-    <div v-if="props.analysis.policies.length > 0">
-      <h4 class="text-sm font-semibold text-surface-300 mb-2">
-        Policies ({{ props.analysis.policies.length }})
+    <div v-if="analysis.policies.length > 0">
+      <h4 class="text-caption font-bold text-fg-default mb-2">
+        Policies ({{ analysis.policies.length }})
       </h4>
       <div class="flex flex-col gap-2">
         <PolicyCard
-          v-for="policy in props.analysis.policies"
+          v-for="policy in analysis.policies"
           :key="policy.id"
           :policy="policy"
         />

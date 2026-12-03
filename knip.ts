@@ -4,6 +4,7 @@ const config: KnipConfig = {
   workspaces: {
     ".": {
       entry: ["caido.config.ts", "eslint.config.mjs", "vitest.config.ts"],
+      ignoreDependencies: ["tailwindcss"],
     },
     "packages/shared": {
       entry: ["src/index.ts"],
@@ -17,6 +18,7 @@ const config: KnipConfig = {
     "packages/frontend": {
       entry: ["src/index.ts", "src/plugins/sdk.ts"],
       project: ["src/**/*.{ts,tsx,vue}"],
+      ignoreDependencies: ["@caido/tokens"],
     },
   },
 };

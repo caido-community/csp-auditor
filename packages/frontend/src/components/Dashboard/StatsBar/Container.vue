@@ -1,40 +1,36 @@
 <script setup lang="ts">
 import type { AnalysisSummary } from "shared";
 
-const props = defineProps<{ summary: AnalysisSummary }>();
+const { summary } = defineProps<{ summary: AnalysisSummary }>();
 </script>
 
 <template>
-  <div class="flex items-center justify-between text-xs">
+  <div class="flex items-center justify-between text-caption">
     <div class="flex items-center gap-1">
-      <span class="font-semibold text-blue-400">{{
-        props.summary.totalAnalyses
-      }}</span>
-      <span class="text-surface-400">analyses</span>
+      <span class="font-bold text-fg-info">{{ summary.totalAnalyses }}</span>
+      <span class="text-fg-muted">analyses</span>
     </div>
     <div class="flex items-center gap-1">
-      <span class="font-semibold text-surface-200">{{
-        props.summary.totalFindings
-      }}</span>
-      <span class="text-surface-400">findings</span>
+      <span class="font-bold text-fg-default">{{ summary.totalFindings }}</span>
+      <span class="text-fg-muted">findings</span>
     </div>
     <div class="flex items-center gap-1">
-      <span class="font-semibold text-red-400">{{
-        props.summary.severityCounts.high
+      <span class="font-bold text-fg-danger">{{
+        summary.severityCounts.high
       }}</span>
-      <span class="text-surface-400">high</span>
+      <span class="text-fg-muted">high</span>
     </div>
     <div class="flex items-center gap-1">
-      <span class="font-semibold text-orange-400">{{
-        props.summary.severityCounts.medium
+      <span class="font-bold text-fg-warn">{{
+        summary.severityCounts.medium
       }}</span>
-      <span class="text-surface-400">medium</span>
+      <span class="text-fg-muted">medium</span>
     </div>
     <div class="flex items-center gap-1">
-      <span class="font-semibold text-yellow-400">{{
-        props.summary.severityCounts.low
+      <span class="font-bold text-fg-info">{{
+        summary.severityCounts.low
       }}</span>
-      <span class="text-surface-400">low</span>
+      <span class="text-fg-muted">low</span>
     </div>
   </div>
 </template>

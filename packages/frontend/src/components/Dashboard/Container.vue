@@ -84,14 +84,14 @@ const onRefresh = async () => {
           <StatsBar :summary="summary" class="w-1/2" />
           <div class="flex items-center gap-3">
             <div class="flex items-center gap-1.5">
-              <span class="text-xs text-surface-400">Scope</span>
+              <span class="text-caption text-fg-muted">Scope</span>
               <InputSwitch
                 :model-value="scopeEnabled"
                 @update:model-value="settingsService.updateScope($event)"
               />
             </div>
             <div class="flex items-center gap-1.5">
-              <span class="text-xs text-surface-400">Findings</span>
+              <span class="text-caption text-fg-muted">Findings</span>
               <InputSwitch
                 :model-value="findingsEnabled"
                 @update:model-value="settingsService.updateFindings($event)"
@@ -99,7 +99,7 @@ const onRefresh = async () => {
             </div>
             <Button
               icon="fas fa-sync"
-              severity="secondary"
+              severity="contrast"
               outlined
               size="small"
               :loading="refreshing"
@@ -130,14 +130,14 @@ const onRefresh = async () => {
         v-else-if="state.type === 'Error'"
         class="h-full flex items-center justify-center flex-col gap-3 text-center"
       >
-        <i class="fas fa-exclamation-triangle text-red-400 text-4xl" />
-        <p class="text-surface-400 text-sm">Failed to load analyses</p>
+        <i class="fas fa-exclamation-triangle text-fg-danger icon-message" />
+        <p class="text-fg-muted text-caption">Failed to load analyses</p>
       </div>
       <div
         v-else-if="state.type === 'Loading'"
         class="h-full flex items-center justify-center"
       >
-        <span class="text-surface-400 text-sm">Loading analyses...</span>
+        <span class="text-fg-muted text-caption">Loading analyses...</span>
       </div>
       <GettingStarted v-else />
     </div>

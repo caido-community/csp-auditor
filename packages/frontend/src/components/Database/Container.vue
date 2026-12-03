@@ -17,7 +17,7 @@ onMounted(() => {
 <template>
   <div class="h-full flex flex-col min-h-0">
     <div v-if="loading" class="flex-1 flex items-center justify-center">
-      <span class="text-sm text-surface-400">Loading bypass records...</span>
+      <span class="text-caption text-fg-muted">Loading bypass records...</span>
     </div>
 
     <div
@@ -37,8 +37,8 @@ onMounted(() => {
       v-else
       class="flex-1 flex items-center justify-center flex-col gap-3 text-center"
     >
-      <i class="fas fa-magnifying-glass text-surface-500 text-4xl" />
-      <p class="text-surface-400 text-sm">
+      <i class="fas fa-magnifying-glass text-fg-subtle icon-message" />
+      <p class="text-fg-muted text-caption">
         {{
           searchQuery.trim() !== ""
             ? `No results for "${searchQuery}"`

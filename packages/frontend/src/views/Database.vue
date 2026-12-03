@@ -21,8 +21,8 @@ const { searchQuery, records } = storeToRefs(bypassStore);
       <template #content>
         <div class="flex justify-between items-center px-4 py-3 gap-4">
           <div class="flex-1">
-            <h2 class="text-lg font-semibold">CSP Bypass Database</h2>
-            <p class="text-sm text-surface-400">
+            <h2 class="text-heading font-bold">CSP Bypass Database</h2>
+            <p class="text-caption text-fg-muted">
               {{ records.length }} bypass techniques from security research
             </p>
           </div>
