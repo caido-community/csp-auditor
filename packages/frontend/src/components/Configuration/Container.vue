@@ -73,9 +73,8 @@ function r(data: unknown): CheckRow {
 <template>
   <div class="h-full flex flex-col min-h-0">
     <Card
-      class="h-full"
+      class="h-full flex flex-col"
       :pt="{
-        root: { class: 'flex flex-col h-full' },
         body: { class: 'flex-1 p-0 flex flex-col min-h-0' },
         content: { class: 'flex-1 flex flex-col overflow-hidden min-h-0' },
       }"
