@@ -44,6 +44,9 @@ function r(data: unknown): TableRow {
     striped-rows
     scroll-height="flex"
     size="small"
+    paginator
+    :rows="50"
+    :rows-per-page-options="[25, 50, 100]"
     expandable-rows
     removable-sort
     data-key="requestId"

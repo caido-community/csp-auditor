@@ -13,9 +13,19 @@ const mockWindow = {
   showToast: vi.fn(),
 };
 
+const mockNavigation = {
+  onPageChange: vi.fn(),
+};
+
 vi.mock("@/plugins/sdk", () => ({
-  useSDK: () => ({ backend: mockBackend, window: mockWindow }),
+  useSDK: () => ({
+    backend: mockBackend,
+    window: mockWindow,
+    navigation: mockNavigation,
+  }),
 }));
+
+vi.stubGlobal("location", { hash: "" });
 
 const { useAnalysesService } = await import("./analyses");
 const { useAnalysesStore } = await import("@/stores/analyses");
@@ -85,6 +95,53 @@ describe("useAnalysesService", () => {
       await service.initialize();
 
       expect(mockBackend.onEvent).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("background updates", () => {
+    const setup = async () => {
+      vi.useFakeTimers();
+      mockBackend.getAllAnalyses.mockResolvedValue({ kind: "Ok", value: [] });
+      await useAnalysesService().initialize();
+      mockBackend.getAllAnalyses.mockClear();
+      const onUpdate = mockBackend.onEvent.mock.calls[0]?.[1] as () => void;
+      const onPageChange = mockNavigation.onPageChange.mock
+        .calls[0]?.[0] as (event: { type: string; path: string }) => void;
+      return { onUpdate, onPageChange };
+    };
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it("does not reload while the page is hidden", async () => {
+      const { onUpdate } = await setup();
+
+      onUpdate();
+      await vi.runAllTimersAsync();
+
+      expect(mockBackend.getAllAnalyses).not.toHaveBeenCalled();
+    });
+
+    it("reloads once when the page is entered after updates", async () => {
+      const { onUpdate, onPageChange } = await setup();
+
+      onUpdate();
+      onUpdate();
+      onPageChange({ type: "Plugin", path: "/csp-auditor" });
+      await vi.runAllTimersAsync();
+
+      expect(mockBackend.getAllAnalyses).toHaveBeenCalledOnce();
+    });
+
+    it("coalesces bursts of updates while visible", async () => {
+      const { onUpdate, onPageChange } = await setup();
+      onPageChange({ type: "Plugin", path: "/csp-auditor" });
+
+      for (let i = 0; i < 20; i++) onUpdate();
+      await vi.runAllTimersAsync();
+
+      expect(mockBackend.getAllAnalyses).toHaveBeenCalledOnce();
     });
   });
 

@@ -3,6 +3,7 @@ import { createPinia } from "pinia";
 import PrimeVue from "primevue/config";
 import { createApp } from "vue";
 
+import { PAGE_PATH } from "./constants";
 import { SDKPlugin } from "./plugins/sdk";
 import "./styles/index.css";
 import type { FrontendSDK } from "./types";
@@ -22,8 +23,8 @@ export const init = (sdk: FrontendSDK) => {
 
   app.mount(root);
 
-  sdk.navigation.addPage("/csp-auditor", { body: root });
-  sdk.sidebar.registerItem("CSP Auditor", "/csp-auditor", {
+  sdk.navigation.addPage(PAGE_PATH, { body: root });
+  sdk.sidebar.registerItem("CSP Auditor", PAGE_PATH, {
     icon: "fas fa-shield-alt",
   });
 };
