@@ -134,6 +134,20 @@ describe("useAnalysesService", () => {
       expect(mockBackend.getAllAnalyses).toHaveBeenCalledOnce();
     });
 
+    it("skips a scheduled reload when the page is left", async () => {
+      const { onUpdate, onPageChange } = await setup();
+      onPageChange({ type: "Plugin", path: "/csp-auditor" });
+
+      onUpdate();
+      onPageChange({ type: "Core", path: "/replay" });
+      await vi.runAllTimersAsync();
+      expect(mockBackend.getAllAnalyses).not.toHaveBeenCalled();
+
+      onPageChange({ type: "Plugin", path: "/csp-auditor" });
+      await vi.runAllTimersAsync();
+      expect(mockBackend.getAllAnalyses).toHaveBeenCalledOnce();
+    });
+
     it("coalesces bursts of updates while visible", async () => {
       const { onUpdate, onPageChange } = await setup();
       onPageChange({ type: "Plugin", path: "/csp-auditor" });

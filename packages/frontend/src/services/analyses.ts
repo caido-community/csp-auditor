@@ -70,10 +70,10 @@ export const useAnalysesService = defineStore("services.analyses", () => {
     if (!visible || scheduled) return;
     scheduled = true;
     setTimeout(async () => {
+      scheduled = false;
+      if (!visible) return;
       stale = false;
       await loadAnalyses();
-      scheduled = false;
-      if (stale) scheduleRefresh();
     }, REFRESH_INTERVAL_MS);
   };
 
