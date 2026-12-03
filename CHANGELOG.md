@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Caido froze for seconds while CSP Auditor analysed traffic in the background, even on other pages. The table now loads only while its page is open, at most once a second, and shows 50 rows per page by default [#104](https://github.com/caido-community/csp-auditor/issues/104)
+- Caido froze for seconds while CSP Auditor analysed traffic in the background, even on other pages. Updates now refresh the table only while its page is open, at most once a second, and the table shows 50 rows per page by default [#104](https://github.com/caido-community/csp-auditor/issues/104)
 
 ## [1.0.2] - 2026-01-02
 
