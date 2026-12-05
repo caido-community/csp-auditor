@@ -5,45 +5,43 @@ import type { ParsedPolicy } from "shared";
 
 import { useClipboard } from "@/composables/useClipboard";
 
-const props = defineProps<{ policy: ParsedPolicy }>();
+const { policy } = defineProps<{ policy: ParsedPolicy }>();
 const { copyToClipboard } = useClipboard();
 </script>
 
 <template>
-  <div class="border border-surface-700 rounded-lg p-3 bg-surface-800">
+  <div class="border border-line-subtle rounded p-3 bg-surface-raised">
     <div class="flex items-center justify-between mb-2">
-      <span class="text-sm font-medium text-surface-200">{{
-        props.policy.headerName
+      <span class="text-caption font-medium text-fg-default">{{
+        policy.headerName
       }}</span>
       <div class="flex gap-2 items-center">
         <Button
           icon="fas fa-copy"
           size="small"
-          severity="secondary"
+          severity="contrast"
           text
-          @mousedown="
-            copyToClipboard(props.policy.headerValue, 'Policy copied')
-          "
+          @mousedown="copyToClipboard(policy.headerValue, 'Policy copied')"
         />
         <Badge
-          v-if="props.policy.isReportOnly"
+          v-if="policy.isReportOnly"
           value="Report Only"
           severity="info"
-          class="text-xs"
+          class="text-caption"
         />
         <Badge
-          v-if="props.policy.isDeprecated"
+          v-if="policy.isDeprecated"
           value="Deprecated"
           severity="warning"
-          class="text-xs"
+          class="text-caption"
         />
       </div>
     </div>
-    <div class="bg-surface-900 p-2 rounded">
+    <div class="bg-surface-subtle p-2 rounded">
       <code
-        class="text-xs font-mono text-surface-300 break-all whitespace-pre-wrap"
+        class="text-caption font-mono text-fg-default break-all whitespace-pre-wrap"
       >
-        {{ props.policy.headerValue }}
+        {{ policy.headerValue }}
       </code>
     </div>
   </div>

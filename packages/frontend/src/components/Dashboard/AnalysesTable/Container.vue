@@ -8,7 +8,7 @@ import ExpandedRow from "./ExpandedRow.vue";
 
 import { extractHostAndPath, formatDate } from "@/utils/formatting";
 
-const props = defineProps<{ analyses: AnalysisResult[] }>();
+const { analyses } = defineProps<{ analyses: AnalysisResult[] }>();
 const expandedRows = ref<Record<string, boolean>>({});
 
 type TableRow = AnalysisResult & {
@@ -19,7 +19,7 @@ type TableRow = AnalysisResult & {
 };
 
 const rows = computed((): TableRow[] =>
-  props.analyses.map((a) => {
+  analyses.map((a) => {
     const { host, path } = extractHostAndPath(a);
     return {
       ...a,
@@ -44,57 +44,60 @@ function r(data: unknown): TableRow {
     striped-rows
     scroll-height="flex"
     size="small"
+    paginator
+    :rows="50"
+    :rows-per-page-options="[25, 50, 100]"
     expandable-rows
     removable-sort
     data-key="requestId"
     table-style="table-layout: fixed; width: 100%"
-    class="h-full"
+    class="h-full [&_th]:border-t-0!"
   >
-    <Column :expander="true" style="width: 3%" />
-    <Column field="requestId" sortable style="width: 7%">
-      <template #header><span class="text-xs">ID</span></template>
+    <Column :expander="true" class="w-3/100" />
+    <Column field="requestId" sortable class="w-7/100">
+      <template #header><span class="text-caption">ID</span></template>
       <template #body="slotProps">
-        <span class="text-xs text-surface-400">{{
+        <span class="text-caption text-fg-muted">{{
           r(slotProps.data).requestId
         }}</span>
       </template>
     </Column>
-    <Column field="analyzedAt" sortable style="width: 15%">
-      <template #header><span class="text-xs">Timestamp</span></template>
+    <Column field="analyzedAt" sortable class="w-3/20">
+      <template #header><span class="text-caption">Timestamp</span></template>
       <template #body="slotProps">
-        <span class="text-xs text-surface-400">{{
+        <span class="text-caption text-fg-muted">{{
           formatDate(r(slotProps.data).analyzedAt)
         }}</span>
       </template>
     </Column>
-    <Column field="host" sortable style="width: 18%">
-      <template #header><span class="text-xs">Host</span></template>
+    <Column field="host" sortable class="w-9/50">
+      <template #header><span class="text-caption">Host</span></template>
       <template #body="slotProps">
-        <span class="text-xs font-medium text-surface-200 block truncate">{{
+        <span class="text-caption font-medium text-fg-default block truncate">{{
           r(slotProps.data).host
         }}</span>
       </template>
     </Column>
-    <Column field="path" sortable style="width: 37%">
-      <template #header><span class="text-xs">Path</span></template>
+    <Column field="path" sortable class="w-37/100">
+      <template #header><span class="text-caption">Path</span></template>
       <template #body="slotProps">
-        <span class="text-xs text-surface-400 block truncate">{{
+        <span class="text-caption text-fg-muted block truncate">{{
           r(slotProps.data).path
         }}</span>
       </template>
     </Column>
-    <Column field="findingsCount" sortable style="width: 10%">
-      <template #header><span class="text-xs">Findings</span></template>
+    <Column field="findingsCount" sortable class="w-1/10">
+      <template #header><span class="text-caption">Findings</span></template>
       <template #body="slotProps">
-        <span class="text-xs font-medium">{{
+        <span class="text-caption font-medium">{{
           r(slotProps.data).findingsCount
         }}</span>
       </template>
     </Column>
-    <Column field="policiesCount" sortable style="width: 10%">
-      <template #header><span class="text-xs">Policies</span></template>
+    <Column field="policiesCount" sortable class="w-1/10">
+      <template #header><span class="text-caption">Policies</span></template>
       <template #body="slotProps">
-        <span class="text-xs font-medium">{{
+        <span class="text-caption font-medium">{{
           r(slotProps.data).policiesCount
         }}</span>
       </template>
@@ -105,7 +108,7 @@ function r(data: unknown): TableRow {
     </template>
 
     <template #empty>
-      <div class="text-center text-surface-500 py-8 text-sm">
+      <div class="text-center text-fg-subtle py-8 text-caption">
         No analyses found
       </div>
     </template>

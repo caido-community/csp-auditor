@@ -73,9 +73,8 @@ function r(data: unknown): CheckRow {
 <template>
   <div class="h-full flex flex-col min-h-0">
     <Card
-      class="h-full"
+      class="h-full flex flex-col"
       :pt="{
-        root: { style: 'display: flex; flex-direction: column; height: 100%;' },
         body: { class: 'flex-1 p-0 flex flex-col min-h-0' },
         content: { class: 'flex-1 flex flex-col overflow-hidden min-h-0' },
       }"
@@ -83,8 +82,8 @@ function r(data: unknown): CheckRow {
       <template #content>
         <div class="flex justify-between items-center p-4 gap-4">
           <div class="flex-1">
-            <h3 class="text-lg font-semibold">Scan Configuration</h3>
-            <p class="text-sm text-surface-300">
+            <h3 class="text-heading font-bold">Scan Configuration</h3>
+            <p class="text-caption text-fg-default">
               {{ enabledCount }}/{{ rows.length }} vulnerability checks enabled
             </p>
           </div>
@@ -106,52 +105,61 @@ function r(data: unknown): CheckRow {
             scroll-height="flex"
             size="small"
             removable-sort
+            class="[&_th]:border-t-0!"
             data-key="id"
           >
-            <Column field="name" sortable style="min-width: 12rem">
-              <template #header><span class="text-xs">Name</span></template>
+            <Column field="name" sortable class="min-w-48">
+              <template #header
+                ><span class="text-caption">Name</span></template
+              >
               <template #body="slotProps">
                 <div>
-                  <span class="text-sm font-medium">{{
+                  <span class="text-caption font-medium">{{
                     r(slotProps.data).name
                   }}</span>
-                  <span class="text-xs text-surface-500 ml-2">{{
+                  <span class="text-caption text-fg-subtle ml-2">{{
                     r(slotProps.data).id
                   }}</span>
                 </div>
               </template>
             </Column>
-            <Column field="description" style="min-width: 14rem">
+            <Column field="description" class="min-w-56">
               <template #header
-                ><span class="text-xs">Description</span></template
+                ><span class="text-caption">Description</span></template
               >
               <template #body="slotProps">
-                <span class="text-xs text-surface-400">{{
+                <span class="text-caption text-fg-muted">{{
                   r(slotProps.data).description
                 }}</span>
               </template>
             </Column>
-            <Column field="category" sortable style="width: 10rem">
-              <template #header><span class="text-xs">Category</span></template>
+            <Column field="category" sortable class="w-40">
+              <template #header
+                ><span class="text-caption">Category</span></template
+              >
               <template #body="slotProps">
-                <span class="text-xs text-surface-400">{{
+                <span class="text-caption text-fg-muted">{{
                   r(slotProps.data).category
                 }}</span>
               </template>
             </Column>
-            <Column field="severity" sortable style="width: 7rem">
-              <template #header><span class="text-xs">Severity</span></template>
+            <Column field="severity" sortable class="w-28">
+              <template #header
+                ><span class="text-caption">Severity</span></template
+              >
               <template #body="slotProps">
                 <span
-                  class="inline-flex px-2 rounded-md text-xs font-mono border"
+                  class="inline-flex px-2 rounded text-caption font-mono border"
                   :class="getSeverityBadgeStyle(r(slotProps.data).severity)"
                 >
                   {{ r(slotProps.data).severity }}
                 </span>
               </template>
             </Column>
-            <Column style="width: 5rem" class="text-center">
-              <template #header><span class="text-xs">Enabled</span></template>
+            <Column class="w-20 text-center">
+              <template #header
+                ><span class="text-caption">Enabled</span></template
+              >
               <template #body="slotProps">
                 <ToggleSwitch
                   :model-value="r(slotProps.data).enabled"
@@ -186,7 +194,7 @@ function r(data: unknown): CheckRow {
                 <Button
                   label="Disable All"
                   size="small"
-                  severity="secondary"
+                  severity="contrast"
                   outlined
                   @mousedown="settingsService.setAllChecks(false)"
                 />
@@ -194,7 +202,7 @@ function r(data: unknown): CheckRow {
             </template>
 
             <template #empty>
-              <div class="text-center text-surface-500 py-8 text-sm">
+              <div class="text-center text-fg-subtle py-8 text-caption">
                 No checks match your search
               </div>
             </template>
